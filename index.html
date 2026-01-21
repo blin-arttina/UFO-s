@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>UFO / UAP / USO Declassified Research Hub</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>Declassified UFO / UAP / USO Research Hub</h1>
+    <div class="sub">Dark, searchable, and link-heavy. Open this page first.</div>
+
+    <nav>
+      <a class="navbtn" aria-current="page" href="index.html">Index</a>
+      <a class="navbtn" href="correspondence.html">Correspondence</a>
+      <a class="navbtn" href="timeline.html">Timeline</a>
+      <a class="navbtn" href="uso.html">USO / Underwater</a>
+    </nav>
+
+    <div class="controls">
+      <input
+        id="q"
+        type="search"
+        placeholder="Search (example: CIA memo, AARO imagery, DIA letter, Blue Book, ODNI, NASA)"
+        aria-label="Search documents"
+      />
+
+      <select id="dateFilter" class="btn" aria-label="Date filter">
+        <option value="all">All dates</option>
+        <option value="pre1940">Pre-1940</option>
+        <option value="1940to1990">1940–1990</option>
+        <option value="after1990">After 1990</option>
+        <option value="unknown">Unknown / mixed</option>
+      </select>
+
+      <div class="tags" id="tagBar" aria-label="Tag filters"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="small">
+    Tip: Click tags to filter. Use the date dropdown. Tap “Copy link” to save sources into notes.
+  </div>
+
+  <div class="grid" id="grid" aria-label="Results"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="small">
+      Core official sources include CIA Reading Room, NARA, AARO, DIA FOIA, ODNI, NASA, and FBI Vault.
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  // Use the full library on the Index page
+  initPage(window.UAP_DATA.sources);
+</script>
+</body>
+</html>

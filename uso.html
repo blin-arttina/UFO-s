@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>USO / Underwater — UFO / UAP Research Hub</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>USO / Underwater Research</h1>
+    <div class="sub">USO terms are often indirect. Use keyword packs and official catalogs.</div>
+
+    <nav>
+      <a class="navbtn" href="index.html">Index</a>
+      <a class="navbtn" href="correspondence.html">Correspondence</a>
+      <a class="navbtn" href="timeline.html">Timeline</a>
+      <a class="navbtn" aria-current="page" href="uso.html">USO / Underwater</a>
+    </nav>
+
+    <div class="controls">
+      <input
+        id="q"
+        type="search"
+        placeholder="Search USO (example: sonar, submerged, underwater, transmedium, recovery)"
+        aria-label="Search USO"
+      />
+
+      <select id="dateFilter" class="btn" aria-label="Date filter">
+        <option value="all">All dates</option>
+        <option value="pre1940">Pre-1940</option>
+        <option value="1940to1990">1940–1990</option>
+        <option value="after1990">After 1990</option>
+        <option value="unknown">Unknown / mixed</option>
+      </select>
+
+      <div class="tags" id="tagBar" aria-label="Tag filters"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="small">
+    Tip: “USO” may not appear in older records. Search for: underwater object, unknown track, sonar contact, recovery operation.
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="pad">
+      <div class="title">Quick copy keywords</div>
+      <p class="desc">Tap a button to copy a keyword to your clipboard.</p>
+      <div class="links">
+        <button class="btn" onclick="navigator.clipboard.writeText('unidentified submerged object')">Copy: unidentified submerged object</button>
+        <button class="btn" onclick="navigator.clipboard.writeText('sonar contact')">Copy: sonar contact</button>
+        <button class="btn" onclick="navigator.clipboard.writeText('transmedium')">Copy: transmedium</button>
+        <button class="btn" onclick="navigator.clipboard.writeText('underwater object')">Copy: underwater object</button>
+        <button class="btn" onclick="navigator.clipboard.writeText('recovery operation')">Copy: recovery operation</button>
+      </div>
+
+      <hr class="sep"/>
+
+      <div class="title">Official search entry points</div>
+      <p class="desc">These are the safest places to run keyword searches.</p>
+      <div class="links">
+        <a class="btn" target="_blank" rel="noopener" href="https://catalog.archives.gov/">Open NARA Catalog</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.archives.gov/research/topics/uaps">Open NARA UAP hub</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.cia.gov/readingroom/">Open CIA Reading Room</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid" aria-label="USO cards"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="small">
+      USO entries are defined in <code>assets/data.js → UAP_DATA.uso</code>.
+      Add more keyword packs there any time.
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  // Convert USO blocks into card-friendly objects
+  const usoItems = (window.UAP_DATA.uso || []).map((u, index) => ({
+    id: "uso-" + index,
+    agency: "USO",
+    type: "Search kit",
+    title: u.title,
+    desc: (u.desc || "") + (u.keywords ? ("\n\nKeywords:\n- " + u.keywords.join("\n- ")) : ""),
+    tags: u.tags || [],
+    dateRange: u.dateRange || "unknown",
+    img: "",
+    links: u.links || []
+  }));
+
+  initPage(usoItems);
+</script>
+</body>
+</html>
